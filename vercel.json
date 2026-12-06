@@ -2,5 +2,22 @@
   "framework": "nextjs",
   "buildCommand": "next build",
   "installCommand": "npm install",
-  "outputDirectory": ".next"
+  "outputDirectory": ".next",
+  "rewrites": [
+    {
+      "source": "/fiveMdesigner/api/:path*",
+      "destination": "https://pagewar.duckdns.org/fiveMdesigner/api/:path*"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/fiveMdesigner/api/:path*",
+      "headers": [
+        {
+          "key": "x-vercel-enable-rewrite-caching",
+          "value": "0"
+        }
+      ]
+    }
+  ]
 }
